@@ -33,6 +33,8 @@ search.addEventListener('click', function (event) {
   }
   xhr.send();
 });
+// Add function of search drop down//
+// Make the search function avaliable from enter button//
 
 function pokemonAdd(event) {
   var $imageTitle = document.createElement('h2');
@@ -134,7 +136,7 @@ function renderPokemon(entry) {
       }
       $abilities2.setAttribute('class', 'abilities');
       $pokemonGroup2.appendChild($abilities2);
-
+      //Add Details about what the ability does//
       var $typeTitle2 = document.createElement('p');
       $typeTitle2.setAttribute('class', 'type-title');
       $typeTitle2.textContent = 'Type:';
@@ -238,7 +240,7 @@ function renderPokemon(entry) {
       }
       $type.setAttribute('class', 'types');
       $pokemonGroup.appendChild($type);
-
+      //Indicate what the type looks like and what the pkmn is weak to// 
       var $moveAndLevel = document.createElement('div');
       $moveAndLevel.setAttribute('class', 'move-and-level');
       $pokemonGroup.appendChild($moveAndLevel);
@@ -288,7 +290,7 @@ document.addEventListener('DOMContentLoaded', function (event) {
   }
   viewSwap(data.view);
 });
-
+//Add if the pokemon can evolve and how they evolve//
 var $view = document.querySelectorAll('.view');
 function viewSwap(screenChange) {
   data.view = screenChange;
@@ -303,7 +305,7 @@ function viewSwap(screenChange) {
 
 var searchButton = document.querySelector('.nav-search');
 var partyButton = document.querySelector('.nav-party');
-
+//Fix search engine feature//
 searchButton.addEventListener('click', function (event) {
   viewSwap('search-form');
 });
