@@ -4,12 +4,12 @@
 }
 
 body {
-  background-color: #f3afad;
+  background-color: #89A894;
   width: 100%;
 }
 
 header {
-  background-color: #f04037;
+  background-color: #6c757d;
   width: 100%;
   height: 3rem;
   position: fixed;
@@ -33,14 +33,14 @@ header {
 }
 
 .nav-search {
-  color: #fbd2d0;
+  color: white;
   font-size: 15px;
   cursor: pointer;
   margin-right: 10vw;
 }
 
 .nav-party {
-  color: #fbd2d0;
+  color: white;
   font-size: 15px;
   cursor: pointer;
   margin-right: 15vw;
@@ -75,6 +75,7 @@ header {
 
 .search-bar {
   width: 220px;
+  position: relative;
 }
 
 input {
@@ -195,7 +196,7 @@ input {
 .ability-title {
   text-align: left;
   font-weight: bold;
-  background-color: rgb(255, 163, 113);
+  background-color: rgb(255, 243, 113);
   border-radius: 3px;
   padding: 4px 6px;
 }
@@ -209,7 +210,7 @@ input {
 .type-title {
   text-align: left;
   font-weight: bold;
-  background-color: rgb(255, 163, 113);
+  background-color: rgb(113, 132, 255);
   border-radius: 3px;
   padding: 4px 6px;
 }
@@ -334,4 +335,25 @@ input {
 
 .remove-button:hover {
   cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 80%;
+  box-sizing: border-box;
+  background-color: white;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.dropdown div {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown div:hover {
+  background-color: lightgray;
 }

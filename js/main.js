@@ -7,6 +7,26 @@ var $partyMembers = document.querySelector('.party-members');
 var $partyNone = document.querySelector('.party-none');
 var removalItem;
 var $invalidSearch = document.querySelector('.invalid-search');
+var dropdown = document.createElement('div');
+
+searchInput.insertAdjacentElement('afterend', dropdown);
+
+var pokemonList = [];
+
+var pokemonRequest = new XMLHttpRequest();
+
+pokemonRequest.open('GET', 'https://pokeapi.co/api/v2/pokemon?limit=1000');
+pokemonRequest.responseType = 'json';
+
+pokemonRequest.addEventListener('load', function () {
+  if (pokemonRequest.status >= 200 && pokemonRequest.status <= 299) {
+    pokemonList = pokemonRequest.response.results.map(function (pokemon) {
+      return pokemon.name;
+    });
+  }
+});
+
+pokemonRequest.send();
 
 search.addEventListener('click', function (event) {
   event.preventDefault();
@@ -18,7 +38,7 @@ search.addEventListener('click', function (event) {
 
     xhr.addEventListener('load', function () {
       dataResponse = xhr.response;
-      if (xhr.status >= 200 || xhr.status <= 299) {
+      if (xhr.status >= 200 && xhr.status <= 299) {
         $imageName.replaceChildren();
         $invalidSearch.classList.add('hidden');
         $searchAddMember.classList.remove('hidden');
@@ -33,6 +53,44 @@ search.addEventListener('click', function (event) {
   }
   xhr.send();
 });
+
+searchInput.addEventListener('input', function () {
+  var input = searchInput.value.toLowerCase();
+
+  dropdown.replaceChildren();
+
+  if (input === '') {
+    return;
+  }
+
+  var filteredPokemon = pokemonList.filter(function (pokemon) {
+    return pokemon.startsWith(input);
+  });
+
+  filteredPokemon.forEach(function (pokemon) {
+    var option = document.createElement('div');
+
+    option.textContent = pokemon;
+
+    option.addEventListener('click', function () {
+      searchInput.value = pokemon;
+      dropdown.replaceChildren();
+    });
+
+    dropdown.appendChild(option);
+  });
+});
+
+dropdown.classList.add('dropdown');
+
+searchInput.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    search.click();
+  }
+});
+// Add function of search drop down//
+// Make the search function avaliable from enter button//
 
 function pokemonAdd(event) {
   var $imageTitle = document.createElement('h2');
@@ -134,7 +192,7 @@ function renderPokemon(entry) {
       }
       $abilities2.setAttribute('class', 'abilities');
       $pokemonGroup2.appendChild($abilities2);
-
+      //Add Details about what the ability does//
       var $typeTitle2 = document.createElement('p');
       $typeTitle2.setAttribute('class', 'type-title');
       $typeTitle2.textContent = 'Type:';
@@ -238,7 +296,7 @@ function renderPokemon(entry) {
       }
       $type.setAttribute('class', 'types');
       $pokemonGroup.appendChild($type);
-
+      //Indicate what the type looks like and what the pkmn is weak to// 
       var $moveAndLevel = document.createElement('div');
       $moveAndLevel.setAttribute('class', 'move-and-level');
       $pokemonGroup.appendChild($moveAndLevel);
@@ -288,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function (event) {
   }
   viewSwap(data.view);
 });
-
+//Add if the pokemon can evolve and how they evolve//
 var $view = document.querySelectorAll('.view');
 function viewSwap(screenChange) {
   data.view = screenChange;
@@ -303,7 +361,7 @@ function viewSwap(screenChange) {
 
 var searchButton = document.querySelector('.nav-search');
 var partyButton = document.querySelector('.nav-party');
-
+//Fix search engine feature//
 searchButton.addEventListener('click', function (event) {
   viewSwap('search-form');
 });
