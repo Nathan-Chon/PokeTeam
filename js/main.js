@@ -7,6 +7,26 @@ var $partyMembers = document.querySelector('.party-members');
 var $partyNone = document.querySelector('.party-none');
 var removalItem;
 var $invalidSearch = document.querySelector('.invalid-search');
+var dropdown = document.createElement('div');
+
+searchInput.insertAdjacentElement('afterend', dropdown);
+
+var pokemonList = [];
+
+var pokemonRequest = new XMLHttpRequest();
+
+pokemonRequest.open('GET', 'https://pokeapi.co/api/v2/pokemon?limit=1000');
+pokemonRequest.responseType = 'json';
+
+pokemonRequest.addEventListener('load', function () {
+  if (pokemonRequest.status >= 200 && pokemonRequest.status <= 299) {
+    pokemonList = pokemonRequest.response.results.map(function (pokemon) {
+      return pokemon.name;
+    });
+  }
+});
+
+pokemonRequest.send();
 
 search.addEventListener('click', function (event) {
   event.preventDefault();
@@ -18,7 +38,7 @@ search.addEventListener('click', function (event) {
 
     xhr.addEventListener('load', function () {
       dataResponse = xhr.response;
-      if (xhr.status >= 200 || xhr.status <= 299) {
+      if (xhr.status >= 200 && xhr.status <= 299) {
         $imageName.replaceChildren();
         $invalidSearch.classList.add('hidden');
         $searchAddMember.classList.remove('hidden');
@@ -32,6 +52,42 @@ search.addEventListener('click', function (event) {
     });
   }
   xhr.send();
+});
+
+searchInput.addEventListener('input', function () {
+  var input = searchInput.value.toLowerCase();
+
+  dropdown.replaceChildren();
+
+  if (input === '') {
+    return;
+  }
+
+  var filteredPokemon = pokemonList.filter(function (pokemon) {
+    return pokemon.startsWith(input);
+  });
+
+  filteredPokemon.forEach(function (pokemon) {
+    var option = document.createElement('div');
+
+    option.textContent = pokemon;
+
+    option.addEventListener('click', function () {
+      searchInput.value = pokemon;
+      dropdown.replaceChildren();
+    });
+
+    dropdown.appendChild(option);
+  });
+});
+
+dropdown.classList.add('dropdown');
+
+searchInput.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    search.click();
+  }
 });
 // Add function of search drop down//
 // Make the search function avaliable from enter button//
